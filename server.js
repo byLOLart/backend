@@ -1,16 +1,18 @@
+require('dotenv').config();
+
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
 const cloudinary = require('cloudinary').v2;
 
 const app = express();
-const PORT = 3000;
-const MONGODB_URI = 'mongodb+srv://gemenismago_db_user:fG0D3zJnJHxcF6DH@cluster0.eqn19i5.mongodb.net/tienda_celulares?retryWrites=true&w=majority';
+const PORT = process.env.PORT || 3000;
+const MONGODB_URI = process.env.MONGODB_URI;
 
 cloudinary.config({
-    cloud_name: 'diai8ougu',
-    api_key: '685616436294659',
-    api_secret: 'iKS2HsIRjfePmFTYyv9gHoWeYeI'
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET
 });
 
 app.use(cors());
